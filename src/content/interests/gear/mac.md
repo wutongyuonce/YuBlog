@@ -12,7 +12,6 @@ order: 3
 | AI&Agent | [Magpie](https://usemagpie.ai/) | 模型路由与反代 |
 | AI&Agent | [LM Studio](https://lmstudio.ai/) | 本地运行大模型 |
 | AI&Agent | [Nowdex](https://nowdex.app/) | token 额度统计 |
-| AI&Agent | [Trajex](https://github.com/wutongyuonce/Trajex) | |
 | AI&Agent | [cockpit tools](https://github.com/jlcodes99/cockpit-tools) | gpt 账号多开 |
 | AI&Agent | [AudioSmith](https://github.com/hehehai/AudioSmith) | 语音合成、配音工作台 |
 | AI&Agent | [Voxt](https://voxt.actnow.dev) | 本地语音工具 |
@@ -40,11 +39,12 @@ order: 3
 | 播放器 | [Apple Music](https://www.apple.com/apple-music/) + [Sleeve](https://replay.software/sleeve) | |
 | 播放器 | [Spotify](https://open.spotify.com) | |
 | 播放器 | [Lyrimuse](https://yudaotor.github.io/lyrimuse/zh/) | Mac 桌面歌词 |
+| 影视 | VidHub | 连接百度网盘挺好用的，购买了 pro 永久会员 |
 | 社交工作 | [Telegram](https://telegram.org/) | |
 | 社交工作 | [Discord](https://discord.com/) | |
 | 社交工作 | [腾讯会议](https://meeting.tencent.com/) | |
 | 邮箱 | [网易邮箱大师](https://dashi.163.com/) | |
-| 媒体、信息 | ~~[Folo](https://folo.is/)~~ [PaperRSS](https://github.com/ohmyangboy/PaperRss) | RSS 订阅器 |
+| 媒体、信息 | ~~[Folo](https://folo.is/)~~ ~~[NetNewsWire](https://github.com/Ranchero-Software/NetNewsWire)~~ [PaperRSS](https://github.com/ohmyangboy/PaperRss) | RSS 订阅器 |
 | 媒体、信息 | [OBS](https://obsproject.com/) | |
 | 媒体、信息 | [剪映专业版](https://www.capcut.cn/) | 剪辑 |
 | 媒体、信息 | [ArcTime Pro](https://arctime.cn/arctime-pro.html) | 字幕 |

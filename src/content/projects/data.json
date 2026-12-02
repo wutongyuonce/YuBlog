@@ -24,12 +24,6 @@
     "category": "Agent"
   },
   {
-    "id": "Replica",
-    "link": "https://github.com/wutongyuonce/Replica",
-    "desc": "Memory Layer for AI",
-    "category": "Agent"
-  },
-  {
     "id": "pi-extensions",
     "link": "https://github.com/wutongyuonce/pi-extensions",
     "desc": "我平时使用和推荐的 pi 扩展集合",
