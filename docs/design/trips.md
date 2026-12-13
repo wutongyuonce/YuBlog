@@ -1,6 +1,10 @@
 # 旅行与日历
 
-`/trips/` 是一张全屏地图，记录作者的旅行计划、已经走完的行程，以及带地点的日历记录；`/calendar/` 是按月浏览的日历视图。两页都不使用站点顶栏和页脚，左上角的作者胶囊回到博客首页，右上角有日历与地图的切换胶囊。顶栏在「归档」右侧直接放置「日历」与「旅行」两个入口。
+> **当前未公开展示。** 路由页在 `src/pages/_calendar/` 与 `src/pages/_trips/`（Astro 忽略 `_` 前缀，不生成页面、也不进 sitemap）；顶栏入口已从 `UI.internalNavs` 去掉。组件、内容集合、工具函数与单测仍保留。
+>
+> **恢复：** 把上述两个目录改回 `src/pages/calendar/`、`src/pages/trips/`；在 `src/config.ts` 的 `UI.internalNavs` 于「归档」与「拾趣」之间加回「日历」`/calendar/`、「旅行」`/trips/`；把 `scripts/verify-blog-restructure.mjs` 里「routes stay out of the public build」换回原先的旅行／日历产物断言；同步 README／site／architecture 路由表后构建验证。
+
+`/trips/` 是一张全屏地图，记录作者的旅行计划、已经走完的行程，以及带地点的日历记录；`/calendar/` 是按月浏览的日历视图。两页都不使用站点顶栏和页脚，左上角的作者胶囊回到博客首页，右上角有日历与地图的切换胶囊。公开顶栏入口与路由当前已撤下，见上文。
 
 行程来自圆周旅迹的分享链接，或由 AI 按作者提供的照片与信息整理成的草稿，都由同一个导入脚本转换成站内的中立数据后提交到仓库；日历记录手写在 `src/content/calendar/<id>/entry.md`。页面只读仓库数据，不在访问时请求圆周旅迹或路线服务。
 
@@ -138,7 +142,7 @@ pnpm trips:photos <照片或目录>... [--geocode]
 | 下载、动图保留、缩放和原子落盘 | `scripts/import-trip.mjs` |
 | 状态、每日与全程里程、默认交通推断、年份动态配色、路段文案、按天编号、滚动阅读偏移 | `src/utils/trips.js` |
 | 日历月份、月格、选择器槽位、时间线排序、地址与地图载荷 | `src/utils/calendar.js` |
-| 集合读取、排序、年份配色与地图 JSON | `src/utils/trip-entries.ts`、`src/pages/trips/map.json.ts` |
+| 集合读取、排序、年份配色与地图 JSON | `src/utils/trip-entries.ts`、`src/pages/_trips/map.json.ts`（公开时目录名为 `trips`） |
 | 地图、照片标记叠片聚合、年份筛选、按天聚焦、沿途线头与 3D 视角 | `src/utils/trip-map.ts`、`src/utils/trip-map-settings.js` |
 | 回放的时间线、交通图标与倍速 | `src/utils/trip-replay.ts` |
 | 旅行页面板、滚动联动、回放卡片与照片对话框 | `src/utils/trips-page.ts`、`src/utils/photo-viewer.ts` |
@@ -158,4 +162,4 @@ node --test test/pitravel.test.mjs test/trip-draft.test.mjs test/trip-routes.tes
 - `photo-exif.test.mjs`：JPEG／WebP／GIF 的 EXIF 时间、GPS、动图识别与候选地点聚类。
 - `content-schema.test.mjs`：`tripSchema` 与 `calendarSchema` 的边界。
 
-`test:built-restructure` 检查 `/trips/`、`/calendar/`、`map.json` 和顶栏导航。
+`test:built-restructure` 在未公开展示期间断言 `dist` 无 `/trips/`、`/calendar/` 与 `map.json`；恢复公开后应换回页面与地图产物检查。

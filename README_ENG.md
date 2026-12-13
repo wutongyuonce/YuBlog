@@ -8,13 +8,13 @@
 [![Pagefind](https://img.shields.io/badge/Pagefind-search-4b32c3)](https://pagefind.app)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-WutongRain’s personal blog, built with Astro 7, TypeScript and Markdown/MDX. It combines article reading with projects, interests, an author profile and friend links. Pages are generated as static HTML; Last.fm uses a runtime endpoint, and Giscus stores comments in GitHub Discussions.
+WutongRain’s personal blog, built with Astro 7, TypeScript and Markdown/MDX. It combines article reading with projects, interests, an author profile and friend links. Pages are generated as static HTML; Giscus stores comments in GitHub Discussions. Last.fm listening is currently archived.
 
 ## Pages
 
 | Page | Route | Purpose |
 | --- | --- | --- |
-| Home | `/` | Author, socials, writing heatmap, time progress, five recent posts, screen time, recent media and Last.fm listening (now playing and an album collage) |
+| Home | `/` | Author, socials, writing heatmap, time progress, five recent posts, screen time, recent media (Last.fm listening archived; see [listening.md](docs/design/listening.md)) |
 | Blog | `/blogs/` | All posts, category/tag filters, eight posts per page and random browsing |
 | Tags | `/tags/` | Sortable tags with multi-select AND filtering |
 | Archives | `/archives/` | One yearly timeline with category badges and tag links |
@@ -23,7 +23,6 @@ WutongRain’s personal blog, built with Astro 7, TypeScript and Markdown/MDX. I
 | Projects | `/projects/` | Project groups from JSON |
 | About | `/about/` | One author-introduction Markdown file |
 | Friends | `/friends/` | Recommended/mutual links, exchange template and comments |
-| Trips | `/trips/` | Full-screen map of travel plans and records, with daily stops, photos and route replay |
 | Feed | `/rss.xml` | Full content of all published blog posts |
 
 Blog categories use filtering URLs such as `/blogs/#技术`; interest categories are independent static routes. The album and traffic dashboard in More are external sites. See the [page contracts](docs/design/site.md).
@@ -35,7 +34,7 @@ Blog categories use filtering URLs such as `/blogs/#技术`; interest categories
 - Astro image optimization, grid/scroll/wrap layouts, image viewing and gallery navigation, horizontal cards with optional ratings/dates, portrait and square rails.
 - Light/dark themes, five accent palettes, responsive layouts, ClientRouter navigation and reduced-motion support. Fonts are served locally.
 - Pagefind search loaded when opened; full RSS with static, reader-friendly content conversion.
-- Writing heatmap, [ActivityWatch screen time](docs/design/screen-time.md), Last.fm, Giscus, Umami and an optional hosted Oneko cat.
+- Writing heatmap, [ActivityWatch screen time](docs/design/screen-time.md), Giscus, Umami and an optional hosted Oneko cat. Last.fm listening and calendar/trips pages are archived off the public site; see [listening.md](docs/design/listening.md) and [trips.md](docs/design/trips.md).
 
 See the [custom-style article](src/content/blogs/content-style-guide.md) for working examples and copyable syntax. Detailed design documents are currently maintained in Chinese.
 

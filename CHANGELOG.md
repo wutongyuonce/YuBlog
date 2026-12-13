@@ -4,6 +4,11 @@
 
 ## 未发布
 
+### 变更
+
+- 日历 `/calendar/` 与旅行 `/trips/` 暂不公开展示：路由页改到 `src/pages/_calendar/`、`src/pages/_trips/`（不生成页面、不进 sitemap），顶栏入口去掉；组件与内容仍保留，恢复步骤见 [旅行与日历](docs/design/trips.md)。
+- 首页 Last.fm「近期在听」停用并存档：卸掉页面挂载与脚本，接口与组件保留；CDN 预热改为仅手动触发，避免读接口 403 刷红 Actions。恢复步骤见 [Last.fm](docs/design/listening.md)。
+
 ## 1.5.0 — 2026-11-13
 
 ### 新增

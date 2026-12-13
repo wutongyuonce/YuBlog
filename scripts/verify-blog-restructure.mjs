@@ -639,7 +639,7 @@ test('navigation previews count current categories and only link published artic
   }
 })
 
-test('recent media appears on home above listening with the interests link', () => {
+test('recent media appears on home after writing with the interests link', () => {
   const sections = elements(home, (node) => hasClass(node, 'recent-media'))
   assert.equal(sections.length, 1)
   const section = sections[0]
@@ -660,13 +660,15 @@ test('recent media appears on home above listening with the interests link', () 
   const order = elements(
     home,
     (node) =>
-      hasClass(node, 'recent-writing') ||
-      hasClass(node, 'recent-media') ||
-      hasClass(node, 'recent-listening')
+      hasClass(node, 'recent-writing') || hasClass(node, 'recent-media')
   )
   assert.ok(hasClass(order[0], 'recent-writing'))
   assert.equal(order[1], section)
-  assert.ok(hasClass(order[2], 'recent-listening'))
+  assert.equal(
+    elements(home, (node) => hasClass(node, 'recent-listening')).length,
+    0,
+    'home listening stays archived off the page'
+  )
   assert.equal(
     elements(interests, (node) => hasClass(node, 'recent-media')).length,
     0
@@ -856,152 +858,47 @@ test('article covers do not replace the standalone page heading', () => {
   }
 })
 
-test('home listening ships skeletons the runtime endpoints fill', async () => {
+test('home listening stays archived off the page', async () => {
+  assert.equal(
+    elements(home, (node) => hasClass(node, 'recent-listening')).length,
+    0,
+    'RecentListening markup is not rendered'
+  )
   const head = elements(home, (node) => node.tagName === 'head')[0]
-  const firstModule = elements(
+  const modules = elements(
     head,
     (node) => node.tagName === 'script' && node.properties.type === 'module'
-  )[0]
-  // 脚本超过 Vite 内联阈值时以 src 输出；只要仍是首个模块、内容仍是听歌脚本即可。
-  const src = firstModule.properties.src
-  const firstSource = src
-    ? await readFile(
-        new URL(`../dist${new URL(src, siteBase).pathname}`, import.meta.url),
-        'utf8'
-      )
-    : textOf(firstModule)
-  assert.match(
-    firstSource,
-    /\/api\/lastfm/,
-    'listening starts before unrelated module dependencies finish loading'
   )
-  const section = elements(home, (node) =>
-    hasClass(node, 'recent-listening')
-  )[0]
-  assert.ok(section, 'Listening belongs on the home page')
-  assert.ok('dataListening' in section.properties)
-  assert.equal(section.properties.dataState, 'loading')
-  assert.equal(section.properties.ariaBusy, 'true')
-  const profile = elements(
-    section,
-    (node) =>
-      typeof node.properties.href === 'string' &&
-      node.properties.href.includes('last.fm/user/')
-  )[0]
-  assert.equal(textOf(profile).trim(), 'Last.fm ↗')
-  assert.equal(profile.properties.target, '_blank')
-  assert.ok(profile.properties.rel.includes('noopener'))
-
-  // 构建产物里没有听歌数据：最近播放是五行骨架，封面墙是九格骨架，统计停在占位。
-  const recent = elements(section, (node) => 'dataNpList' in node.properties)[0]
-  const rows = elements(recent, (node) => node.tagName === 'li')
-  assert.equal(rows.length, 5)
-  for (const row of rows) assert.equal(row.properties.ariaHidden, 'true')
-  const periods = elements(
-    section,
-    (node) => 'dataListeningPeriod' in node.properties
-  )
-  assert.deepEqual(
-    periods.map((node) => [
-      textOf(node).trim(),
-      node.properties.ariaPressed,
-      node.properties.disabled,
-    ]),
-    [
-      ['7d', 'false', true],
-      ['30d', 'true', true],
-      ['1y', 'false', true],
-      ['all', 'false', true],
-    ],
-    'period buttons wait for data, with 30 days preselected'
-  )
-  const total = elements(
-    section,
-    (node) => 'dataListeningTotal' in node.properties
-  )[0]
-  assert.equal(textOf(total).trim(), '—')
-  const grid = elements(
-    section,
-    (node) => 'dataListeningGrid' in node.properties
-  )[0]
-  const tiles = elements(grid, (node) => hasClass(node, 'collage__skeleton'))
-  assert.equal(tiles.length, 9, 'loading shows nine inert collage cells')
-  assert.ok(hasClass(tiles[0], 'collage__skeleton--lead'))
-  assert.equal(
-    elements(grid, (node) => ['a', 'img'].includes(node.tagName)).length,
-    0,
-    'skeletons stay out of the tab order and load no images'
-  )
-
-  // 无脚本时给出去处，而不是停在占位。
-  const noscript = elements(section, (node) => node.tagName === 'noscript')[0]
-  assert.ok(noscript, 'the section explains itself without scripting')
-  assert.match(textOf(noscript), /JavaScript/)
-})
-
-test('the trips page lists every trip, renders each detail and ships its map data', async () => {
-  const page = await load('trips/index.html')
-  const dirs = (
-    await readdir(new URL('../src/content/trips/', import.meta.url), {
-      withFileTypes: true,
-    })
-  )
-    .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
-    .map((entry) => entry.name)
-  const map = JSON.parse(
-    await readFile(new URL('../dist/trips/map.json', import.meta.url), 'utf8')
-  )
-
-  // 全屏页：没有站点顶栏，左上角回到首页。
-  assert.equal(
-    elements(page, (node) => node.properties.id === 'nav-menu-more').length,
-    0
-  )
-  const homeLink = elements(page, (node) => hasClass(node, 'trips-home'))[0]
-  assert.equal(homeLink.properties.href, sitePath('/'))
-  assert.match(textOf(page), /行程数据主要采集自圆周旅迹/)
-
-  const cards = elements(page, (node) => 'dataTripLink' in node.properties)
-  assert.deepEqual(
-    cards.map((node) => node.properties.href).toSorted(),
-    dirs.map((id) => `#${id}`).toSorted(),
-    'one card per trip, linking to its fragment'
-  )
-  for (const id of dirs) {
-    const detail = elements(page, (node) => node.properties.id === id)[0]
-    assert.ok(detail && 'dataTripDetail' in detail.properties, `${id}: detail`)
-    const trip = JSON.parse(
-      await readFile(
-        new URL(`../src/content/trips/${id}/trip.json`, import.meta.url),
-        'utf8'
-      )
-    )
-    const stops = trip.days.flatMap((day) => day.stops)
-    assert.equal(
-      elements(detail, (node) => 'dataTripStop' in node.properties).length,
-      stops.length,
-      `${id}: every stop is listed without scripting`
-    )
-    const geo = map.trips.find((item) => item.id === id)
-    assert.equal(geo.stops.length, stops.length, `${id}: map stops`)
-    assert.equal(
-      geo.legs.length,
-      stops.filter((stop) => stop.route).length,
-      `${id}: map legs`
+  for (const mod of modules) {
+    const srcAttr = mod.properties.src
+    const body = srcAttr
+      ? await readFile(
+          new URL(`../dist${new URL(srcAttr, siteBase).pathname}`, import.meta.url),
+          'utf8'
+        )
+      : textOf(mod)
+    assert.doesNotMatch(
+      body,
+      /\/api\/lastfm/,
+      'home must not request Last.fm endpoints while listening is paused'
     )
   }
-  assert.equal(map.trips.length, dirs.length)
-  assert.ok(Array.isArray(map.years) && Array.isArray(map.calendar))
 })
 
-test('the calendar page renders the month view, timeline and view switch', async () => {
-  const page = await load('calendar/index.html')
-  assert.equal(
-    elements(page, (node) => node.properties.id === 'nav-menu-more').length,
-    0
+test('calendar and trips routes stay out of the public build', async () => {
+  await assert.rejects(
+    () => load('trips/index.html'),
+    /ENOENT|no such file/i,
+    'trips page is not built while archived under src/pages/_trips'
   )
-  const homeLink = elements(page, (node) => hasClass(node, 'calendar-home'))[0]
-  assert.equal(homeLink.properties.href, sitePath('/'))
-  const switchLinks = elements(page, (node) => hasClass(node, 'view-switch'))[0]
-  assert.ok(switchLinks, 'calendar includes the calendar/trips switch')
+  await assert.rejects(
+    () => load('calendar/index.html'),
+    /ENOENT|no such file/i,
+    'calendar page is not built while archived under src/pages/_calendar'
+  )
+  await assert.rejects(
+    () => readFile(new URL('../dist/trips/map.json', import.meta.url), 'utf8'),
+    /ENOENT|no such file/i,
+    'trips map.json is not shipped'
+  )
 })

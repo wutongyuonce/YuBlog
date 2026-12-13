@@ -1,5 +1,9 @@
 # Last.fm 听歌：运行时接口与展示
 
+> **当前停用（代码存档）。** 首页不再挂 `RecentListening`／`RecentListeningScript`，构建页不请求 `/api/lastfm*`。组件、`api/lastfm.js`／`api/lastfm-now.js`、`src/utils/lastfm.mjs`、`plugins/astro-listening-endpoint.ts` 与相关单测仍保留。`.github/workflows/warm-lastfm-cdn.yml` 已去掉定时（仅 `workflow_dispatch`），避免 Last.fm 读接口 403 把 Actions 刷红。
+>
+> **恢复：** 在 `src/pages/index.astro` 加回 `RecentListening`；在 `Head.astro` 于 `ClientRouter` 前按首页路径挂 `RecentListeningScript`；给 warm workflow 加回小时 cron（先用手动触发确认接口 200）；把 `scripts/verify-blog-restructure.mjs` 的首页听歌断言换回骨架／脚本检查；并确认 Last.fm 账号具备读接口权限（Pro）或已换成其它数据源。行为契约以下文为准。
+
 配置入口见 [开发与部署指南](../guides/development.md#services)。
 
 ## 行为契约

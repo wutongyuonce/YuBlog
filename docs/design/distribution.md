@@ -75,7 +75,7 @@ Head 同时输出页面标题、描述、作者、社交元信息，以及有 `p
 
 [astro.config.ts](../../astro.config.ts) 中的官方集成 `@astrojs/sitemap` 使用 `site: SITE.website` 在生产构建时生成 XML，不手写页面清单。总目录为 `sitemap-index.xml`，其引用 `sitemap-0.xml` 等分片；页面多时可拆多个分片。`<loc>` 必须是绝对 URL。
 
-sitemap 来自构建路由，不来自文稿筛选结果。生产文章路由排除草稿；独立文章、拾趣分类等页面随静态路由进入清单。当前使用 `sitemap()` 默认配置，没有自定义过滤器，也不生成 `<lastmod>`。
+sitemap 来自构建路由，不来自文稿筛选结果。生产文章路由排除草稿；独立文章、拾趣分类等页面随静态路由进入清单。当前使用 `sitemap()` 默认配置，没有自定义过滤器，也不生成 `<lastmod>`。日历与旅行页未进入构建（`src/pages/_calendar/`、`src/pages/_trips/`），因此不会出现在 sitemap；听歌为运行时接口，本就不进 sitemap。
 
 Head 挂载 `rel="sitemap"`，地址为 `withBasePath('/sitemap-index.xml')`。日常检查与提交：
 

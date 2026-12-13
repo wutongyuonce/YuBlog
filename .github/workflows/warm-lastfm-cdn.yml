@@ -1,9 +1,8 @@
 name: Warm Last.fm CDN
 
+# 首页听歌已停用（见 docs/design/listening.md）。定时预热会因 Last.fm 读接口 403 失败，
+# 故去掉 schedule；恢复听歌模块后再加回 cron，并用 workflow_dispatch 先自测。
 on:
-  schedule:
-    # 每小时一次，落在 1 小时 CDN 新鲜窗口内。
-    - cron: '23 * * * *'
   workflow_dispatch:
 
 permissions: {}

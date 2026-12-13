@@ -123,18 +123,6 @@ export const UI: Ui = {
       text: '归档',
     },
     {
-      path: '/calendar/',
-      title: '日历',
-      displayMode: 'alwaysText',
-      text: '日历',
-    },
-    {
-      path: '/trips/',
-      title: '旅行',
-      displayMode: 'alwaysText',
-      text: '旅行',
-    },
-    {
       path: '/interests/',
       title: '拾趣',
       displayMode: 'alwaysText',
