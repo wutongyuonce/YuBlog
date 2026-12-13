@@ -659,8 +659,7 @@ test('recent media appears on home after writing with the interests link', () =>
   )
   const order = elements(
     home,
-    (node) =>
-      hasClass(node, 'recent-writing') || hasClass(node, 'recent-media')
+    (node) => hasClass(node, 'recent-writing') || hasClass(node, 'recent-media')
   )
   assert.ok(hasClass(order[0], 'recent-writing'))
   assert.equal(order[1], section)
@@ -873,7 +872,10 @@ test('home listening stays archived off the page', async () => {
     const srcAttr = mod.properties.src
     const body = srcAttr
       ? await readFile(
-          new URL(`../dist${new URL(srcAttr, siteBase).pathname}`, import.meta.url),
+          new URL(
+            `../dist${new URL(srcAttr, siteBase).pathname}`,
+            import.meta.url
+          ),
           'utf8'
         )
       : textOf(mod)
