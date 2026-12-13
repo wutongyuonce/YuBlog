@@ -44,7 +44,17 @@ test('tag tones stay within the palette', () => {
 
 test('items follow the tag convention: 1–3 unique tags, region first for tv/anime', () => {
   const regions = {
-    tv: ['美剧', '英剧', '韩剧', '日剧', '国产剧', '德剧', '印度剧', '西班牙剧', '综艺'],
+    tv: [
+      '美剧',
+      '英剧',
+      '韩剧',
+      '日剧',
+      '国产剧',
+      '德剧',
+      '印度剧',
+      '西班牙剧',
+      '综艺',
+    ],
     anime: ['日漫', '国漫', '动画电影'],
   }
   for (const item of items) {
