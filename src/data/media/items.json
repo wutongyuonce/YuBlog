@@ -18,6 +18,17 @@
     "tags": ["犯罪", "西部"]
   },
   {
+    "id": "movie-欢迎来龙餐馆",
+    "category": "movie",
+    "status": "done",
+    "title": "欢迎来龙餐馆",
+    "cover": "movie/welcome-to-the-dragon-restaurant.jpg",
+    "href": "https://zh.wikipedia.org/wiki/欢迎来龙餐馆",
+    "score": 3.5,
+    "date": "2026-12-06",
+    "tags": ["剧情", "战争"]
+  },
+  {
     "id": "movie-空枪",
     "category": "movie",
     "status": "done",
@@ -533,11 +544,14 @@
   {
     "id": "anime-奇幻世界舅舅",
     "category": "anime",
-    "status": "todo",
+    "status": "done",
     "title": "奇幻世界舅舅",
     "cover": "anime/uncle.jpg",
     "href": "https://zh.wikipedia.org/wiki/異世界歸來的舅舅",
-    "tags": ["日漫", "异世界"]
+    "score": 3.5,
+    "date": "2026-12-10",
+    "tags": ["日漫", "异世界"],
+    "review": "有点无厘头，搞笑番"
   },
   {
     "id": "anime-男子高中生的日常",
@@ -1240,12 +1254,25 @@
   {
     "id": "tv-黑钱胜地",
     "category": "tv",
-    "status": "todo",
-    "title": "黑钱胜地",
+    "status": "done",
+    "title": "黑钱胜地 第一季",
     "cover": "tv/ozark.jpg",
     "href": "https://zh.wikipedia.org/wiki/黑钱胜地",
+    "date": "2026-12-11",
     "tags": ["美剧", "犯罪"],
-    "review": "准备看第一季。"
+    "review": "剧情冲突很多，稍微有点杂乱让人看的心烦，总体故事还不错"
+  },
+  {
+    "id": "tv-纸钞屋-1-5-季",
+    "category": "tv",
+    "status": "done",
+    "title": "纸钞屋 1-5 季",
+    "cover": "tv/money-heist.jpg",
+    "href": "https://zh.wikipedia.org/wiki/纸钞屋",
+    "score": 4,
+    "date": "2026-12-08",
+    "tags": ["西班牙剧", "犯罪"],
+    "review": "剧情很出乎意料，设计的也不错，就是具体人物太不讨喜了"
   },
   {
     "id": "tv-终极名单",
@@ -1298,6 +1325,24 @@
     "cover": "tv/anna.jpg",
     "href": "https://zh.wikipedia.org/wiki/安娜_(電視劇)",
     "tags": ["韩剧", "悬疑"]
+  },
+  {
+    "id": "tv-梦响年代",
+    "category": "tv",
+    "status": "todo",
+    "title": "梦响年代",
+    "cover": "tv/tantara.jpg",
+    "href": "https://zh.wikipedia.org/wiki/梦响年代",
+    "tags": ["韩剧", "年代"]
+  },
+  {
+    "id": "tv-伦敦生活",
+    "category": "tv",
+    "status": "todo",
+    "title": "伦敦生活",
+    "cover": "tv/fleabag.jpg",
+    "href": "https://zh.wikipedia.org/wiki/伦敦生活",
+    "tags": ["英剧", "喜剧"]
   },
   {
     "id": "tv-怪奇物语",
