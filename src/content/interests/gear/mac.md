@@ -25,7 +25,7 @@ order: 3
 | 代码 | [Docker](https://www.docker.com/) | |
 | 代码 | [WhatThePort](https://whattheport.dev/) | 端口查看器 |
 | 笔记 | [Typora](https://typora.io/) | |
-| 笔记 | [Obsidian](https://obsidian.md/) | 插件：Git、Excalidraw、Advanced Tables、Adjustable Media |
+| 笔记 | [Obsidian](https://obsidian.md/) | 插件：Excalidraw、Advanced Tables、Adjustable Media |
 | 笔记 | [markdown-preview](https://github.com/pluk-inc/markdown-preview) | markdown 预览 |
 | 笔记 | [飞书](https://www.feishu.cn/) | |
 | 日程管理 | [滴答清单](https://dida365.com/) | |
@@ -39,17 +39,15 @@ order: 3
 | 播放器 | [Apple Music](https://www.apple.com/apple-music/) + [Sleeve](https://replay.software/sleeve) | |
 | 播放器 | [Spotify](https://open.spotify.com) | |
 | 播放器 | [Lyrimuse](https://yudaotor.github.io/lyrimuse/zh/) | Mac 桌面歌词 |
-| 影视 | VidHub | 连接百度网盘挺好用的，购买了 pro 永久会员 |
 | 社交工作 | [Telegram](https://telegram.org/) | |
-| 社交工作 | [Discord](https://discord.com/) | |
 | 社交工作 | [腾讯会议](https://meeting.tencent.com/) | |
 | 邮箱 | [网易邮箱大师](https://dashi.163.com/) | |
+| 影视 | [VidHub](https://vidhub.okaapps.com/) | 连接百度网盘挺好用的，购买了 pro 永久会员 |
 | 媒体、信息 | ~~[Folo](https://folo.is/)~~ ~~[NetNewsWire](https://github.com/Ranchero-Software/NetNewsWire)~~ [PaperRSS](https://github.com/ohmyangboy/PaperRss) | RSS 订阅器 |
 | 媒体、信息 | [OBS](https://obsproject.com/) | |
 | 媒体、信息 | [剪映专业版](https://www.capcut.cn/) | 剪辑 |
 | 媒体、信息 | [ArcTime Pro](https://arctime.cn/arctime-pro.html) | 字幕 |
 | 媒体、信息 | [IINA](https://iina.io/) | 视频播放器 |
-| 媒体、信息 | [VidHub](https://vidhub.okaapps.com/) | 视频播放器 |
 | 媒体、信息 | [Downie4](https://software.charliemonroe.net/downie/) | 视频下载器 |
 | 媒体、信息 | [Cap](https://cap.so/) | 录屏剪辑 |
 | 其他工具 | [RunCatNeo](https://github.com/runcat-dev/RunCatNeo) | Mac 监控 |
@@ -62,7 +60,7 @@ order: 3
 | 其他工具 | [CleanMyKeyboard](https://apps.apple.com/us/app/cleanmykeyboard/id6468120888) | |
 | 其他工具 | [Mos](https://mos.caldis.me/) | 鼠标 |
 | 其他工具 | [Bob](https://bobtranslate.com/) | 翻译 |
-| 其他工具 | [Loop](https://github.com/mrkai77/Loop) | 最丝滑的分屏软件 |
+| 其他工具 | [Loop](https://github.com/mrkai77/Loop) | 丝滑的分屏软件 |
 | 其他工具 | [Muro](https://github.com/MrRockySL/Muro) | Mac 动态壁纸 |
 | 游戏 | [Steam](https://store.steampowered.com/) | |
 | 游戏 | [CrossOver](https://www.codeweavers.com/crossover) | |
